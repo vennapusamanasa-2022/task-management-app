@@ -1,0 +1,123 @@
+.container{
+  max-width: 850px;
+  margin:40px auto;
+  padding:25px;
+  background-color :white;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1)
+}
+
+.header {
+  text-align:center;
+  margin-bottom: 30px;
+
+}
+
+.header h1 {
+  color :#5b45d6;
+  margin-bottom:10px;
+
+}
+.header p{
+  color :#666;
+}
+/* Task input */
+
+.task-input {
+  display:flex;
+  gap:10px;
+  margin-bottom :25px;
+}
+
+.task-input input {
+  flex :1;
+  padding :12px;
+  border:1px solid #ccc;
+  border-radius: 6px;
+  font-size:16px;
+}
+
+button {
+  padding :10px 18px;
+  border:none;
+  border-radius :#5b45d6;
+  color :white;
+  cursor :pointer;
+}
+
+/* Summary Cards */
+
+.summary {
+  display :flex;
+  gap :15px;
+  margin-bottom:25px;
+
+}
+
+.summary-card {
+  flex:1;
+  padding:20px;
+  background-color :#f1efff;
+  text-align:center;
+  border-radius:8px;
+}
+
+.summary-card h3{
+  color : #555;
+  font-size:16px;
+}
+
+.sumary-card h2{
+  color :#5b45d6;
+  margin-top:10px;
+}
+
+/* Filter */
+
+.filters {
+  display :flex;
+  gap:10px;
+  margin-bottom:20px;
+
+}
+.filters button:hover {
+  background-color :#3925a8;
+
+}
+
+/* Task List */
+
+.task-list{
+  display:flex;
+  flex-direction :column;
+  gap:12px;
+}
+
+.task-item {
+  display :flex;
+  justify-content: space-between;
+  align-items :center;
+  padding :15px;
+  background-color:#f8f8fc;
+  border-radius :8px;
+  border:1px solid #eee;
+}
+
+.task-item button {
+  margin-left:8px;
+
+}
+@media(max-width :600px){
+  .summary{
+    flex-direction:column;
+  }
+  .task-input{
+    flex-direction:column;
+
+  }
+  .task-item{
+    gap:10px;
+    flex-wrap:
+
+  }
+}

@@ -7,6 +7,12 @@ function App() {
 
   const [task , setTask] = useState("")
 
+  //store selected filter
+  const[filter, setFilter] = useState("All")
+
+  // store search input
+    const [searchText , setSearchtext] =useState("")
+
   // Store all tasks
 
   const[tasks, setTasks] = useState([
@@ -110,6 +116,25 @@ function App() {
     setEditId(null)
     setEditText("")
   }
+
+  // filter Tasks
+  const filteredTasks = tasks.filter((item) => {
+
+    const matchesFilter =
+    filter ==="Pending"
+    ? !item.completed
+    : filter === "Completed"
+    ? item.completed
+    : true
+
+    const matchesSearch = item.title
+    .toLowerCase()
+    .includes(searchText.toLowerCase())
+
+    return matchesFilter && matchesSearch
+
+   
+  })
  
   return (
 
@@ -155,21 +180,44 @@ function App() {
       {/* Task Filter */}
 
       <div className= "filters">
-        <button>All</button>
-        <button>Pending</button>
-        <button>Completed</button>
+        <button className ={filter ==="All" ? "active" : ""}
+                onClick ={() =>setFilter("All")}>All</button>
+
+        <button className ={filter === "Pending" ? "active" : ""}
+                onClick={() =>setFilter("Pending")}>Pending</button>
+
+        <button className ={filter === "Completed" ? "active" : ""}
+                onClick={() =>setFilter("Completed")} >Completed</button>
+      </div>
+
+      {/* Search Task Section */}
+
+      <div className ="search-task">
+
+        <input 
+           type ="text"
+           placeholder ="search tasks..."
+           value ={searchText}
+           onChange ={(e) => setSearchtext(e.target.value)}
+
+        />
+
       </div>
 
       {/* Display Tasks */}
 
       <div className ="task-list">
 
-        {tasks.length === 0? (
+        {filteredTasks.length === 0? (
 
-          <p>No Tasks available. Add a new Tasks!</p>
+          <p>
+            {tasks.length === 0
+               ? "No Tasks available. Add a new Tasks!"
+               : "No matching found !" }
+          </p>
 
           ):(
-            tasks.map((item) =>(
+            filteredTasks.map((item) =>(
 
               <div className="task-item" key={item.id}>
 

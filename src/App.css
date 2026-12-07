@@ -156,3 +156,41 @@ button:hover {
   text-decoration :line-through;
   color :gray;
 }
+/* Filter Buttons */
+.filters button{
+  background-color :#e8e5f5;
+  color :#333;
+  margin-left:10px;
+  min-width:85px;
+}
+
+/* Active Filter */
+.filters button.active{
+  background-color :#6c4ce4;
+  color:white;
+}
+/* Hover Effect */
+.filters button:hover{
+  background-color :#5032bd;
+  color:white;
+}
+/* Searh Task Section */
+
+.search-task{
+  margin:20px 0;
+}
+
+.search-task input {
+  width :100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius :6px;
+  font-size :15px;
+  box-sizing:border-box;
+  outline:none;
+}
+.search-task inpt:focus{
+  border-color :#6c4ce4;
+  box-shadow: 0 0 5px rgba(108, 76, 228, 0.3)
+
+}

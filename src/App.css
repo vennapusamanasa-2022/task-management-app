@@ -90,7 +90,7 @@ button:hover {
   font-size:16px;
 }
 
-.sumary-card h2{
+.summary-card h2{
   color :#5b45d6;
   margin-top:10px;
 }
@@ -189,8 +189,96 @@ button:hover {
   box-sizing:border-box;
   outline:none;
 }
-.search-task inpt:focus{
+.search-task input:focus{
   border-color :#6c4ce4;
   box-shadow: 0 0 5px rgba(108, 76, 228, 0.3)
 
+}
+/* Tablet Screen */
+@media (max-width:768px){
+
+  .container{
+    width : 90%;
+    margin :25px auto;
+    padding :20px;
+    box-sizing :border-box;
+    
+  }
+
+  .summary{
+    flex-wrap: wrap;
+  }
+
+  .summary-card{
+    min-width:40%;
+  }
+  .filters{
+    flex-wrap: wrap;
+  }
+  .task-item{
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+/* Mobile screens */
+@media (max-width:480px){
+  .container{
+    width: 95%;
+    margin: 15px auto;
+    padding: 15px;
+  }
+  
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .task-input{
+    flex-direction: column;
+  }
+
+  .task-input button{
+    width: 100%;
+  }
+
+  .summary{
+    flex-direction : column;
+  }
+
+  .summary-card{
+    width: 100%;
+    box-sizing : border-box;
+  }
+
+  .filters{
+    display :grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 8px;
+  }
+
+  .filters button {
+    width: 100%;
+    margin: 0;
+  }
+
+  .task-item{
+    flex-direction :column;
+    align-items:stretch;
+  }
+  
+  .task-details {
+    flex-wrap:wrap;
+
+  }
+
+  .task-item button{
+    margin:5px 0;
+    width:100%
+
+  }
+  .search-task input{
+    width :100%;
+  }
+ 
+
+ 
 }

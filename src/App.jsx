@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState , useEffect } from 'react'
 import './App.css'
 
 function App() {
@@ -15,11 +15,35 @@ function App() {
 
   // Store all tasks
 
-  const[tasks, setTasks] = useState([
-    {id: 1, title :"Learn React.js",completed :false},
-    {id :2, title :"Practice javaScript" , completed: false},
-    {id: 3, title: "Prepare  for Inrerviews" ,completed :false}
-  ])
+  // const[tasks, setTasks] = useState([
+  //   {id: 1, title :"Learn React.js",completed :false},
+  //   {id :2, title :"Practice javaScript" , completed: false},
+  //   {id: 3, title: "Prepare  for Inrerviews" ,completed :false}
+  // ])
+
+  const [tasks,setTasks] = useState(() =>{
+
+    const savedTasks = localStorage.getItem("tasks")
+
+    if(savedTasks) {
+      return JSON.parse(savedTasks)
+    }
+
+    return[
+      {id:1,title:"Learn React.js",completed:false},
+      {id:2,title:"Practice javaScript", completed:false},
+      {id:3,title:"Prepare for interviews",completed:false}
+    ]
+
+  })
+
+  // Save Tasks in local storage
+
+  useEffect(()=>{
+
+    localStorage.setItem("tasks",JSON.stringify(tasks))
+    
+  },[tasks])
 
   // Store Edit ID and Edit Text
   const [editId, setEditId] = useState(null)
